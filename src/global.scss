@@ -1,37 +1,126 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+@import "tailwindcss";
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+:root {
+  --bg-app: #f8fafc;        /* slate-50 */
+  --bg-card: #ffffff;       /* blanco */
+  --text-main: #0f172a;     /* slate-900 */
+  --text-muted: #64748b;    /* slate-500 */
+  --border-color: #f1f5f9;  /* slate-100 */
+  --status-success-bg: #059669; /* Esmeralda sólido */
+  --status-success-text: #ffffff;
+  --status-pending-bg: #e11d48; /* Rosa/Rojo sólido */
+  --status-pending-text: #ffffff;
+}
 
-/* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+.dark {
+  --bg-app: #020617;        /* slate-950 */
+  --bg-card: #0f172a;       /* slate-900 */
+  --text-main: #f8fafc;     /* slate-50 */
+  --text-muted: #94a3b8;    /* slate-400 */
+  --border-color: #1e293b;  /* slate-800 */
+  --status-success-bg: rgba(6, 78, 59, 0.4); /* Esmeralda translúcido */
+  --status-success-text: #34d399;           /* Texto neón */
+  --status-pending-bg: rgba(159, 18, 57, 0.4); /* Rosa translúcido */
+  --status-pending-text: #fb7185;            /* Texto neón */
+  
+  color-scheme: dark;
+}
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+ion-content {
+  --background: var(--bg-app) !important;
+  --color: var(--text-main) !important;
+}
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+.custom-card {
+  background-color: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color);
+  transition: all 0.5s ease;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+.custom-text {
+  color: var(--text-main) !important;
+}
+
+.custom-muted {
+  color: var(--text-muted) !important;
+}
+
+ion-router-outlet > :last-child {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.ion-page {
+  display: block !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fab-custom-style {
+  --background: #3b82f6 !important; 
+  --background-activated: #2563eb;
+  --background-focused: #2563eb;
+  --box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.fab-custom-style:active {
+  transform: scale(0.9);
+}
+
+.dark .fab-custom-style {
+  --background: #6366f1 !important; 
+  --background-activated: #4f46e5;
+  --box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.6);
+}
+
+ion-fab-button ion-icon {
+  color: #ffffff !important;
+}
+
+.header-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  transition: all 0.5s ease;
+}
+
+.dark .header-gradient {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+}
+
+.header-title-gradient {
+  background: linear-gradient(to bottom, #ffffff 0%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.detail-title {
+  background: none;
+  -webkit-text-fill-color: initial;
+  color: var(--text-main) !important;
+}
+
+ion-app {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.flex-1 {
+  flex: 1 1 0%;
+}
+
+ion-content {
+  --offset-top: 0px !important;
+  --padding-top: 10px;
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 700ms;
+}

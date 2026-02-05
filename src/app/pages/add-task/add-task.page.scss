@@ -1,0 +1,11 @@
+ion-input, ion-textarea {
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --placeholder-color: var(--text-muted);
+  --placeholder-opacity: 0.5;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}

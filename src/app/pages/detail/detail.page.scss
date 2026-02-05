@@ -1,0 +1,21 @@
+
+.custom-text {
+  color: var(--text-main) !important;
+}
+
+.custom-muted {
+  color: var(--text-muted) !important;
+}
+
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:active {
+  transform: scale(0.98);
+  filter: brightness(0.9);
+}
+
+ion-content {
+  --background: var(--bg-app);
+}

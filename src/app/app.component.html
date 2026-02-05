@@ -1,3 +1,31 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <div class="flex flex-col h-full w-full bg-[var(--bg-app)]">
+    
+    <header class="header-gradient px-6 pt-16 pb-10 shadow-lg rounded-b-[40px] relative overflow-hidden flex-none z-50">
+      <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full"></div>
+      
+      <div class="flex flex-col items-center text-center space-y-4">
+        <div class="space-y-1">
+          <h1 class="header-title-gradient text-3xl font-black tracking-tight drop-shadow-md">
+  Task Manager
+</h1>
+          <p class="text-white/70 font-medium text-xs tracking-[0.2em] uppercase">
+            {{ isDarkMode ? 'Night Edition' : 'Day Edition' }}
+          </p>
+        </div>
+
+        <button 
+          (click)="toggleDarkMode()"
+          class="w-10 h-10 rounded-xl flex items-center justify-center transition-all active:scale-90 border border-white/20 bg-white/10 backdrop-blur-md"
+        >
+          <ion-icon [name]="isDarkMode ? 'moon' : 'sunny'" class="text-xl text-white"></ion-icon>
+        </button>
+      </div>
+    </header>
+
+    <div class="flex-1 relative overflow-hidden mt-4">
+      <ion-router-outlet></ion-router-outlet>
+    </div>
+    
+  </div>
 </ion-app>

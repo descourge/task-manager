@@ -1,0 +1,71 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar [style.--background]="'var(--bg-card)'" [style.--color]="'var(--text-main)'">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" [style.--color]="'var(--text-main)'"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="font-bold">Detalle de Tarea</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" [style.--background]="'var(--bg-app)'">
+  <div class="p-6">
+    @if (task()) {
+      <div class="custom-card p-6 rounded-[32px] shadow-sm space-y-4">
+        
+        <div class="flex justify-between items-center">
+  <span 
+    [style.background]="task()?.completed ? 'var(--status-success-bg)' : 'var(--status-pending-bg)'"
+    [style.color]="task()?.completed ? 'var(--status-success-text)' : 'var(--status-pending-text)'"
+    class="px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm"
+  >
+    {{ task()?.completed ? 'Completada' : 'Pendiente' }}
+  </span>
+  
+  <span class="custom-muted text-xs font-mono">ID: {{ task()?.id }}</span>
+</div>
+
+        <div>
+          <h1 class="text-2xl font-black custom-text leading-tight">
+            {{ task()?.title }}
+          </h1>
+          <div class="h-1 w-12 bg-indigo-500 rounded-full mt-2"></div>
+        </div>
+
+        <div class="pt-2">
+          <p class="custom-muted text-sm font-bold uppercase tracking-widest mb-2">Descripción</p>
+          <p class="custom-text leading-relaxed text-lg">
+            {{ task()?.description || 'Sin descripción adicional.' }}
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--border-color)]">
+          <div class="flex items-center gap-3 custom-muted">
+            <ion-icon name="calendar-outline" class="text-xl"></ion-icon>
+            <div class="text-xs">
+              <p class="font-bold">Creada el</p>
+              <p>{{ task()?.date | date:'medium' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <button 
+          (click)="toggleStatus()"
+          [class]="task()?.completed ? 'bg-slate-500 shadow-slate-200' : 'bg-emerald-500 shadow-emerald-200 dark:shadow-none'"
+          class="w-full py-4 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-3 transition-all active:scale-95"
+        >
+          <ion-icon [name]="task()?.completed ? 'refresh-outline' : 'checkmark-circle-outline'" class="text-2xl"></ion-icon>
+          Marcar como {{ task()?.completed ? 'Pendiente' : 'Completada' }}
+        </button>
+      </div>
+
+    } @else {
+      <div class="flex flex-col items-center justify-center pt-20 text-center">
+        <ion-icon name="search-outline" class="text-6xl custom-muted mb-4"></ion-icon>
+        <p class="custom-text text-xl font-bold">No se encontró la tarea</p>
+        <p class="custom-muted">La tarea podría haber sido eliminada.</p>
+      </div>
+    }
+  </div>
+</ion-content>

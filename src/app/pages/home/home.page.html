@@ -1,0 +1,65 @@
+<ion-content [fullscreen]="true" [style.--background]="'var(--bg-app)'">
+  <div class="min-h-screen transition-colors duration-500 pb-10">
+
+    <main class="p-6 space-y-6">
+      
+      <section>
+  <div class="custom-card p-4 rounded-3xl shadow-sm border border-[var(--border-color)] bg-[var(--bg-card)]">
+    <div class="flex justify-between items-center mb-2 px-1">
+      <span class="text-xs font-black uppercase tracking-widest custom-text">Tu Progreso</span>
+      <span class="text-xs font-black custom-text bg-indigo-500 text-white px-2 py-0.5 rounded-lg shadow-sm">
+        {{ progress() }}%
+      </span>
+    </div>
+    
+    <div class="w-full bg-white dark:bg-slate-800 h-3 rounded-full overflow-hidden shadow-inner border border-slate-100 dark:border-none">
+      <div 
+        class="h-full header-gradient transition-all duration-700 ease-out rounded-full"
+        [style.width.%]="progress()">
+      </div>
+    </div>
+    
+    <p class="text-[10px] custom-muted mt-2 text-center font-medium italic">
+      {{ progress() === 100 ? '¡Todo listo por hoy! 🚀' : 'Sigue así, ¡ya casi lo tienes!' }}
+    </p>
+  </div>
+</section>
+
+      <div class="px-1 flex justify-between items-center">
+        <h2 class="text-xs font-black uppercase tracking-widest custom-muted">Tareas actuales</h2>
+        <span class="text-[10px] custom-muted">{{ taskService.tasks().length }} total</span>
+      </div>
+
+      <div class="space-y-4">
+        @for (task of taskService.tasks(); track task.id) {
+          <div 
+            [routerLink]="['/detail', task.id]"
+            class="custom-card p-5 rounded-3xl flex items-center gap-4 active:scale-[0.98] transition-transform shadow-sm cursor-pointer"
+          >
+            <div 
+              (click)="toggleTask(task.id, $event); $event.stopPropagation()"
+              [class]="task.completed ? 'bg-emerald-500 border-emerald-500' : 'bg-transparent border-slate-300'"
+              class="w-7 h-7 border-2 rounded-xl flex items-center justify-center transition-all shrink-0"
+            >
+              <ion-icon *ngIf="task.completed" name="checkmark" class="text-white text-lg"></ion-icon>
+            </div>
+
+            <div class="flex-1">
+              <h2 class="font-bold text-lg" [class]="task.completed ? 'text-slate-400 line-through' : 'custom-text'">
+                {{ task.title }}
+              </h2>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="h-24"></div>
+    </main>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="mb-8 mr-6">
+    <ion-fab-button (click)="goToAddTask()" class="fab-custom-style">
+      <ion-icon name="add" class="text-4xl text-white"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,59 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar [style.--background]="'var(--bg-card)'" [style.--color]="'var(--text-main)'">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" [style.--color]="'var(--text-main)'"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="font-bold">Nueva Tarea</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" [style.--background]="'var(--bg-app)'">
+  <div class="p-6">
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      
+      <div class="custom-card p-6 rounded-[32px] shadow-sm space-y-4">
+        
+        <div class="space-y-2">
+          <label class="text-xs font-black uppercase tracking-widest custom-muted ml-1">Título *</label>
+          <div class="bg-[var(--bg-app)] rounded-2xl p-2 border border-[var(--border-color)]">
+            <ion-input 
+              formControlName="title" 
+              placeholder="Ej: Comprar leche"
+              class="custom-text px-2"
+              style="--padding-start: 8px;">
+            </ion-input>
+          </div>
+          <div *ngIf="taskForm.get('title')?.touched && taskForm.get('title')?.invalid" class="ml-2">
+            <small class="text-rose-500 font-bold">
+              El título es obligatorio (mín. 3 caracteres).
+            </small>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-xs font-black uppercase tracking-widest custom-muted ml-1">Descripción</label>
+          <div class="bg-[var(--bg-app)] rounded-2xl p-2 border border-[var(--border-color)]">
+            <ion-textarea 
+              formControlName="description" 
+              placeholder="Añade más detalles..."
+              [autoGrow]="true"
+              rows="4"
+              class="custom-text px-2"
+              style="--padding-start: 8px;">
+            </ion-textarea>
+          </div>
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        [disabled]="taskForm.invalid"
+        [class]="taskForm.invalid ? 'bg-slate-300 dark:bg-slate-800 opacity-50' : 'bg-indigo-600 shadow-indigo-500/20 active:scale-95'"
+        class="w-full py-4 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-3 transition-all shadow-xl">
+        <ion-icon name="sparkles" class="text-xl"></ion-icon>
+        Guardar Tarea
+      </button>
+
+    </form>
+  </div>
+</ion-content>
